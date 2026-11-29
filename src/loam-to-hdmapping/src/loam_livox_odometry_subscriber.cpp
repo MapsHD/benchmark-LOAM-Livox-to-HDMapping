@@ -194,8 +194,10 @@ int main(int argc, char **argv)
 
                 size_t num_points = cloud.points.size();
                 if (num_points == 0) {
-                    ROS_ERROR("Error: Empty PointCloud2 message!");
-                    return 1;
+                    // LOAM-Livox can publish an empty registered cloud (seen on the
+                    // HUMANOID-LIO bag). Skip it instead of aborting the whole conversion.
+                    ROS_WARN("Skipping empty PointCloud2 message");
+                    continue;
                 }
 
                 ROS_INFO("Processing %zu points", num_points);
